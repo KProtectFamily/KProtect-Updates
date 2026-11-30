@@ -1,0 +1,74 @@
+{
+  "SchemaVersion": 1,
+  "Version": "2026.11.30.1",
+  "ReleaseDate": "2026-11-30",
+  "SourceCommit": "32f53a58c05a1ee0908617778a71aeaa9a9a7c99",
+  "FileSize": 3004,
+  "DomainCount": 20,
+  "Files": [
+    {
+      "FileName": "drugs.txt",
+      "FileSize": 332,
+      "ExpectedEntryCount": 0,
+      "Checksum": "EB1F7A70C3FBF6A44003039A1C3B56E5846B4A942639C8BDAC70D8DA9A0A8BE8",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/drugs.txt"
+    },
+    {
+      "FileName": "gambling.txt",
+      "FileSize": 338,
+      "ExpectedEntryCount": 0,
+      "Checksum": "4973174111C7C7E0EF8895393C14DEC970836764E6C0F6F0AA735B65E387D61A",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/gambling.txt"
+    },
+    {
+      "FileName": "hate-extremism.txt",
+      "FileSize": 346,
+      "ExpectedEntryCount": 0,
+      "Checksum": "DF8B3412A86A7A83CAC76B3B9D9085FE90039EBC8711D3DC950B8A88A141C4BA",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/hate-extremism.txt"
+    },
+    {
+      "FileName": "malware.txt",
+      "FileSize": 333,
+      "ExpectedEntryCount": 0,
+      "Checksum": "4421FA7E9998652EE09CC0EBB354AC2A59AFECD6D854BDC2EE225E6930CE19E8",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/malware.txt"
+    },
+    {
+      "FileName": "phishing.txt",
+      "FileSize": 334,
+      "ExpectedEntryCount": 0,
+      "Checksum": "501BDC1D19455D1F06D8D58A98D6B983B3CBDC37906852DD3D2BF14BC7846FF3",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/phishing.txt"
+    },
+    {
+      "FileName": "pornography.txt",
+      "FileSize": 337,
+      "ExpectedEntryCount": 0,
+      "Checksum": "4DEF52F13B2FB7D53751C47A7A7896F5B0B587387023B4990B28919F7CBC34E5",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/pornography.txt"
+    },
+    {
+      "FileName": "tracking.txt",
+      "FileSize": 652,
+      "ExpectedEntryCount": 20,
+      "Checksum": "140A373DDBEF8B2BDF1A4BA9A765B133230101F96ED69DC2DAED99C28BBA8C5D",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/tracking.txt"
+    },
+    {
+      "FileName": "violence.txt",
+      "FileSize": 332,
+      "ExpectedEntryCount": 0,
+      "Checksum": "29E1FD8A06E5954997E69F8AE1F16A46F2FCDB8AB4D64208188FF82B54F2C13F",
+      "IsRequired": true,
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/32f53a58c05a1ee0908617778a71aeaa9a9a7c99/developer-lists/violence.txt"
+    }
+  ]
+}
