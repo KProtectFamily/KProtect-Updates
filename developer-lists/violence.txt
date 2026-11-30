@@ -1,0 +1,10 @@
+
+# ======================================================
+# KProtect Developer Protection List
+# Kategorie: Gewalt
+# Gepflegt durch das KProtect-Entwicklerteam
+#
+# Eine Domain pro Zeile.
+# Keine URLs und keine Platzhalter.
+# Ergaenzt die automatischen externen Schutzlisten.
+# ======================================================
