@@ -1,12 +1,11 @@
-
 # Datenschutzerklärung – KProtect Browser-Schutz
 
 Stand: 18.12.2026
 
 ## 1. Verantwortlicher
 
-Leonid Karcher
-Projekt: KProtect
+Leonid Karcher  
+Projekt: KProtect  
 E-Mail: kprotect.app@gmail.com
 
 ## 2. Zweck der Browser-Erweiterung
@@ -33,6 +32,15 @@ um die eingestellten Schutzregeln anzuwenden.
 Erlaubte Webseiten werden durch das
 KProtect-Schutzprotokoll nicht gespeichert.
 
+Die Schutzfunktionen der Browser-Erweiterung
+werden erst nach ausdrücklicher Zustimmung
+des Nutzers aktiviert.
+
+Die Zustimmung kann jederzeit über das
+KProtect-Symbol im Browser widerrufen werden.
+Das Windows-Programm arbeitet unabhängig
+davon weiter.
+
 ## 4. Schutzprotokoll
 
 Bei blockierten Webseiten können folgende
@@ -44,6 +52,7 @@ Informationen lokal gespeichert werden:
 - Gerätetyp
 - Browsername
 - Art des Schutzereignisses
+- Technische Informationen zum Schutzereignis
 
 Das Schutzprotokoll berücksichtigt Ereignisse
 der vergangenen 60 Tage.
@@ -55,15 +64,34 @@ durch den Windows-Dienst gelöscht.
 Die Einträge dienen der Nachvollziehbarkeit
 der Schutzentscheidungen durch die Familie.
 
+Ab der Windows-Version 1.0.18 werden neue
+Schutzprotokolle lokal verschlüsselt gespeichert.
+
+Der Zugriff auf das Schutzprotokoll innerhalb
+der Anwendung erfolgt über den Familienschlüssel.
+
+Bei einem Update können bestehende unverschlüsselte
+Protokolldateien nach Zustimmung verschlüsselt
+übernommen werden.
+
+Bis zur erfolgreichen Übernahme bleiben ältere
+Protokolldateien unverschlüsselt. Die automatische
+Bereinigung der neuen Version erfasst noch nicht
+übernommene alte Dateien nicht.
+
 ## 5. Überprüfung des Browser-Schutzes
 
 Zur technischen Überprüfung der Browserverbindung
 übermittelt die Erweiterung regelmäßig ein
 Lebenszeichen an das lokale Windows-Programm.
 
-Dieses enthält den Browsertyp und wird zusammen
-mit dem Zeitpunkt des letzten Lebenszeichens
-lokal gespeichert.
+Hierbei werden der Browsertyp und der Zeitpunkt
+des letzten Lebenszeichens in einer separaten,
+lokalen und derzeit unverschlüsselten Statusdatei
+gespeichert.
+
+Diese Statusdatei enthält keine aufgerufenen
+Webseiten oder Domainnamen.
 
 ## 6. Browser-Berechtigungen
 
@@ -74,6 +102,10 @@ anzuzeigen.
 
 Native Messaging ermöglicht die Kommunikation
 mit dem lokal installierten KProtect-Programm.
+
+Die Datenschutzentscheidung des Nutzers und
+die zugehörige Zustimmungsversionsnummer werden
+lokal in der Browser-Erweiterung gespeichert.
 
 ## 7. Verwendung und Weitergabe von Daten
 
@@ -86,6 +118,9 @@ externen KProtect-Server.
 
 Browserdaten werden nicht für personalisierte
 Werbung verwendet oder verkauft.
+
+Die optionale Schutzberichtsfunktion des
+Windows-Programms wird unter Punkt 9 beschrieben.
 
 KProtect verpflichtet sich zur Einhaltung der
 Datennutzungsrichtlinien des Chrome Web Store,
@@ -112,6 +147,18 @@ und ihrer Updates.
 
 Für die Datenverarbeitung dieser Plattformen
 gelten deren eigene Datenschutzinformationen.
+
+Sofern die optionale Schutzberichtsfunktion
+des Windows-Programms aktiviert wurde, können
+zusammengefasste Anzahlen von Schutzereignissen
+per E-Mail an eine bestätigte Vertrauensperson
+übermittelt werden.
+
+Dabei werden keine Webseitenadressen, Browsernamen
+oder einzelnen Schutzereignisse weitergegeben.
+
+Der Versand erfolgt über das im Windows-Programm
+verbundene Gmail-Konto.
 
 Die Datenverarbeitung des Windows-Programms
 einschließlich der E-Mail-Funktionen wird
