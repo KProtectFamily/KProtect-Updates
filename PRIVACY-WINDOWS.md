@@ -127,12 +127,26 @@ Protokolldateien unverschlüsselt. Die automatische
 Bereinigung der neuen Version erfasst noch nicht
 übernommene alte Dateien nicht.
 
-Zur technischen Überprüfung der Browser-Anbindung
-werden der Browsertyp und der Zeitpunkt des letzten
-Lebenszeichens separat lokal gespeichert.
+Zur technischen Überprüfung der Browserverbindung
+übermittelt die Erweiterung regelmäßig ein
+Lebenszeichen mit dem Browsertyp an das lokal
+installierte KProtect-Windows-Programm.
 
-Diese derzeit unverschlüsselte Statusdatei enthält
-keine aufgerufenen Webseiten oder Domainnamen.
+Ab der Windows-Version 1.0.19 dient dieses
+Lebenszeichen ausschließlich der Bestätigung
+der lokalen Browserverbindung und wird nicht
+mehr dauerhaft gespeichert.
+
+Ältere Windows-Versionen können den Browsertyp
+und den Zeitpunkt des letzten Lebenszeichens
+lokal unverschlüsselt speichern.
+
+Vorhandene technische Statusdateien werden bei
+einer erneuten Browserverbindung nach Möglichkeit
+bereinigt.
+
+Das Lebenszeichen enthält keine aufgerufenen
+Webseiten oder Domainnamen.
 
 Andere lokale Familien- und Schutzeinstellungen
 können gespeichert bleiben, solange sie für die
