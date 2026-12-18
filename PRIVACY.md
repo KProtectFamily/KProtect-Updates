@@ -83,14 +83,22 @@ Bereinigung der neuen Version erfasst noch nicht
 
 Zur technischen Überprüfung der Browserverbindung
 übermittelt die Erweiterung regelmäßig ein
-Lebenszeichen an das lokale Windows-Programm.
+Lebenszeichen mit dem Browsertyp an das lokal
+installierte KProtect-Windows-Programm.
 
-Hierbei werden der Browsertyp und der Zeitpunkt
-des letzten Lebenszeichens in einer separaten,
-lokalen und derzeit unverschlüsselten Statusdatei
-gespeichert.
+Ab Windows-Version 1.0.19 dient dieses Lebenszeichen
+ausschließlich der Bestätigung der lokalen Verbindung
+und wird nicht mehr dauerhaft gespeichert.
 
-Diese Statusdatei enthält keine aufgerufenen
+Ältere Windows-Versionen können den Browsertyp und
+den Zeitpunkt des letzten Lebenszeichens lokal
+unverschlüsselt speichern.
+
+Vorhandene technische Statusdateien werden bei
+einer erneuten Browserverbindung nach Möglichkeit
+bereinigt.
+
+Das Lebenszeichen enthält keine aufgerufenen
 Webseiten oder Domainnamen.
 
 ## 6. Browser-Berechtigungen
