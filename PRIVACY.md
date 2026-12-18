@@ -1,7 +1,7 @@
 
 # Datenschutzerklärung – KProtect Browser-Schutz
 
-Stand: 17.12.2026
+Stand: 18.12.2026
 
 ## 1. Verantwortlicher
 
