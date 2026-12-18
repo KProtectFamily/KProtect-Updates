@@ -4,8 +4,8 @@ Stand: 18.12.2026
 
 ## 1. Verantwortlicher
 
-Leonid Karcher
-Projekt: KProtect
+Leonid Karcher  
+Projekt: KProtect  
 E-Mail: kprotect.app@gmail.com
 
 ## 2. Zweck von KProtect
@@ -33,16 +33,20 @@ gesondert beschrieben.
 ## 4. Familienschlüssel und Sicherheit
 
 Der Familienschlüssel dient dem Schutz der
-Familieneinstellungen vor unbefugten Änderungen.
+Familieneinstellungen und geschützten Bereiche
+vor unbefugtem Zugriff und Änderungen.
 
 Zur Sicherheitsprüfung können fehlgeschlagene
 Anmeldeversuche und vorübergehende Sperrzeiten
 lokal verarbeitet werden.
 
+Der Zugriff auf das Schutzprotokoll innerhalb
+der Anwendung erfolgt über den Familienschlüssel.
+
 ## 5. Google-Verbindung und E-Mail-Funktionen
 
-KProtect ermöglicht die Verbindung mit einem
-Google-Konto für E-Mail-Funktionen.
+KProtect ermöglicht die optionale Verbindung mit
+einem Google-Konto für E-Mail-Funktionen.
 
 Hierzu gehören insbesondere:
 
@@ -50,9 +54,12 @@ Hierzu gehören insbesondere:
 - Wiederherstellungscodes
 - Sicherheitsbenachrichtigungen
 - Willkommensnachrichten
+- Optionale Schutzberichte an bestätigte
+  Vertrauenspersonen
 
 Die verbundenen E-Mail-Adressen und erforderlichen
 Autorisierungsdaten werden lokal verarbeitet.
+
 Google-Zugangstokens werden im hierfür vorgesehenen
 geschützten Windows-Speicher verschlüsselt abgelegt.
 
@@ -67,6 +74,20 @@ E-Mails im Gmail-Postfach an.
 Beim Nachrichtenversand werden die dafür notwendigen
 Daten an Google und die vorgesehenen Empfänger
 übermittelt.
+
+Sofern die optionale Schutzberichtsfunktion
+aktiviert wurde, können zusammengefasste Anzahlen
+blockierter Schutzereignisse und erfasster
+Schutzunterbrechungen an eine bestätigte
+Vertrauensperson übermittelt werden.
+
+Die Schutzberichte berücksichtigen die lokal
+verfügbaren Ereignisse der vergangenen drei Tage
+im jeweils vereinbarten Berichtszeitraum.
+
+Dabei werden keine Webseitenadressen, Browsernamen,
+Geräteinformationen oder einzelnen Schutzereignisse
+weitergegeben.
 
 Google-Nutzerdaten werden nicht für Werbung
 verwendet oder verkauft.
@@ -83,8 +104,35 @@ https://policies.google.com/privacy?hl=de
 
 ## 6. Schutzprotokoll und Speicherdauer
 
-Das lokale Browser-Schutzprotokoll berücksichtigt
+Das lokale Schutzprotokoll berücksichtigt
 Schutzereignisse der vergangenen 60 Tage.
+
+Ab der Windows-Version 1.0.18 werden neue
+Schutzprotokolle lokal durch den Windows-Dienst
+verschlüsselt gespeichert.
+
+Hierfür wird die Windows-eigene
+Datenschutzschnittstelle DPAPI verwendet.
+
+Vollständig abgelaufene Tagesdateien werden
+bei der regelmäßigen automatischen Bereinigung
+durch den Windows-Dienst gelöscht.
+
+Bei einem Update können bestehende unverschlüsselte
+Protokolldateien nach Zustimmung verschlüsselt
+übernommen werden.
+
+Bis zur erfolgreichen Übernahme bleiben ältere
+Protokolldateien unverschlüsselt. Die automatische
+Bereinigung der neuen Version erfasst noch nicht
+übernommene alte Dateien nicht.
+
+Zur technischen Überprüfung der Browser-Anbindung
+werden der Browsertyp und der Zeitpunkt des letzten
+Lebenszeichens separat lokal gespeichert.
+
+Diese derzeit unverschlüsselte Statusdatei enthält
+keine aufgerufenen Webseiten oder Domainnamen.
 
 Andere lokale Familien- und Schutzeinstellungen
 können gespeichert bleiben, solange sie für die
