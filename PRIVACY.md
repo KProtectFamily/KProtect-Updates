@@ -113,9 +113,11 @@ und ihrer Updates.
 Für die Datenverarbeitung dieser Plattformen
 gelten deren eigene Datenschutzinformationen.
 
-Optionale E-Mail-Funktionen des Windows-Programms
-sind nicht Bestandteil der Browser-Erweiterung
-und werden gesondert beschrieben.
+Die Datenverarbeitung des Windows-Programms
+einschließlich der E-Mail-Funktionen wird
+gesondert beschrieben:
+
+[Datenschutzerklärung für KProtect Windows](PRIVACY-WINDOWS.md)
 
 ## 10. Rechtsgrundlagen
 
