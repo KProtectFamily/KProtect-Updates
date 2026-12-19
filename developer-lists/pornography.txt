@@ -1,4 +1,3 @@
-
 # ======================================================
 # KProtect Developer Protection List
 # Kategorie: Pornografie
@@ -8,3 +7,5 @@
 # Keine URLs und keine Platzhalter.
 # Ergaenzt die automatischen externen Schutzlisten.
 # ======================================================
+
+palln.com
