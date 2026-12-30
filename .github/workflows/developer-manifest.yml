@@ -1,0 +1,196 @@
+name: KProtect – Entwicklerlisten freigeben
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - 'developer-lists/*.txt'
+      - '.github/workflows/developer-manifest.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kprotect-developer-manifest-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Entwicklerstand validieren und Manifest speichern
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin main
+            git reset --hard origin/main
+            base="$(git rev-parse HEAD)"
+
+            python3 - <<'PY'
+          import datetime
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+
+          repo = "KProtectFamily/KProtect-Updates"
+          if os.environ.get("GITHUB_REPOSITORY", "").lower() != repo.lower():
+              raise SystemExit("Falsches Repository. Keine Aenderung vorgenommen.")
+
+          source_commit = subprocess.check_output(
+              ["git", "rev-parse", "HEAD"], text=True
+          ).strip()
+          assert re.fullmatch(r"[a-f0-9]{40}", source_commit)
+
+          root = pathlib.Path("developer-lists")
+          manifest = root / "developer-manifest.json"
+          names = (
+              "drugs.txt", "gambling.txt", "hate-extremism.txt",
+              "malware.txt", "phishing.txt", "pornography.txt",
+              "tracking.txt", "violence.txt",
+          )
+
+          # Der bisherige Manifeststand ist zwingend erforderlich.
+          old = json.loads(manifest.read_bytes().decode("utf-8-sig"))
+          if old.get("SchemaVersion") != 1:
+              raise SystemExit("Unbekanntes Manifest-Schema.")
+          previous = old["Version"].split(".")
+          if len(previous) != 4 or any(not x.isascii() or not x.isdecimal() for x in previous):
+              raise SystemExit("Ungueltige bisherige Entwickler-Version.")
+          previous = tuple(map(int, previous))
+
+          files = []
+          for name in names:
+              # Direkt aus dem Git-Commit lesen, nicht aus einer ggf.
+              # umgewandelten Arbeitskopie. Genau diese Bytes liefert das
+              # spaetere, fest auf die Commit-ID gesetzte Downloadziel.
+              payload = subprocess.check_output(
+                  ["git", "show", f"{source_commit}:developer-lists/{name}"]
+              )
+              content = payload.decode("utf-8-sig")
+              domains = set()
+              count = 0
+
+              for number, line in enumerate(re.split(r"\r\n|\n|\r", content), 1):
+                  value = line.strip()
+                  if not value or value.startswith("#"):
+                      continue
+
+                  # Nur Hostnamen, keine URLs, Platzhalter oder Wildcards.
+                  # Internationalisierte Namen duerfen im IDNA-Format stehen.
+                  try:
+                      host = value.encode("idna").decode("ascii").lower()
+                  except UnicodeError:
+                      raise SystemExit(f"{name}, Zeile {number}: Ungueltiger Domainname.")
+                  labels = host.split(".")
+                  if len(host) > 253 or len(labels) < 2 or any(
+                      not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
+                      for label in labels
+                  ) or value.endswith("."):
+                      raise SystemExit(f"{name}, Zeile {number}: Nur gueltige Domainnamen eintragen.")
+                  if host in domains:
+                      raise SystemExit(f"{name}, Zeile {number}: Doppelter Domainname.")
+                  domains.add(host)
+                  count += 1
+
+              files.append({
+                  "FileName": name,
+                  "FileSize": len(payload),
+                  "ExpectedEntryCount": count,
+                  "Checksum": hashlib.sha256(payload).hexdigest().upper(),
+                  "IsRequired": True,
+                  "DownloadUrl": f"https://raw.githubusercontent.com/{repo}/{source_commit}/developer-lists/{name}",
+              })
+
+          total_size = sum(f["FileSize"] for f in files)
+          total_count = sum(f["ExpectedEntryCount"] for f in files)
+
+          # Nur bei tatsaechlich veraenderten Listen/Metadaten freigeben.
+          # Eine rein manuelle Wiederholung erzeugt keine neue Version.
+          def fingerprint(row):
+              return (
+                  row["FileName"], row["FileSize"], row["ExpectedEntryCount"],
+                  row["Checksum"].upper(), row["IsRequired"],
+              )
+
+          old_files = old.get("Files", [])
+          old_source = old.get("SourceCommit", "")
+          same = (
+              len(old_files) == len(files)
+              and sorted(map(fingerprint, old_files)) == sorted(map(fingerprint, files))
+              and old.get("FileSize") == total_size
+              and old.get("DomainCount") == total_count
+              and bool(re.fullmatch(r"[a-f0-9]{40}", old_source))
+              and all(
+                  f.get("DownloadUrl") ==
+                  f"https://raw.githubusercontent.com/{repo}/{old_source}/developer-lists/{f['FileName']}"
+                  for f in old_files
+              )
+          )
+          if same:
+              print("Entwicklerlisten sind bereits freigegeben.")
+              raise SystemExit(0)
+
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          day_version = (today.year, today.month, today.day)
+          if day_version < previous[:3]:
+              raise SystemExit("Bisherige Manifestversion liegt in der Zukunft. Bitte pruefen.")
+          revision = previous[3] + 1 if day_version == previous[:3] else 1
+          # Gleiche Versionsform wie beim bestehenden Manifest (zweistellige
+          # Monats-/Tagesfelder, vier numerische Komponenten).
+          new_version = f"{today:%Y.%m.%d}.{revision}"
+
+          document = {
+              "SchemaVersion": 1,
+              "Version": new_version,
+              "ReleaseDate": today.isoformat(),
+              "SourceCommit": source_commit,
+              "FileSize": total_size,
+              "DomainCount": total_count,
+              "Files": files,
+          }
+
+          # Erst NACH vollstaendiger Pruefung aller Dateien schreiben.
+          manifest.write_bytes((json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+          print(f"Neue Version {new_version}: {total_count} Eintraege, {total_size} Bytes.")
+          PY
+
+            if git diff --quiet -- developer-lists/developer-manifest.json; then
+              echo "Keine neue Freigabe erforderlich."
+              exit 0
+            fi
+            git add -- developer-lists/developer-manifest.json
+            git commit -m "Automatisch: KProtect Entwicklerlisten freigeben"
+
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+
+            # Kein Force-Push. Falls parallel neue Domains eingetragen wurden,
+            # erneut von der aktuellen main-Spitze berechnen.
+            git fetch --no-tags origin main
+            if [ "$(git rev-parse origin/main)" = "$base" ]; then
+              echo "Push nicht erlaubt oder anderer Fehler. Altes Manifest bleibt bestehen." >&2
+              exit 1
+            fi
+            sleep 2
+          done
+
+          echo "Zu viele gleichzeitige Aenderungen. Workflow erneut starten." >&2
+          exit 1
