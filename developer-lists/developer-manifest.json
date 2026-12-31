@@ -1,10 +1,10 @@
 {
   "SchemaVersion": 1,
-  "Version": "2026.12.31.1",
+  "Version": "2026.12.31.2",
   "ReleaseDate": "2026-12-31",
-  "SourceCommit": "f956b5d3cc4e3f9ea43cd70121bd86956864fcdc",
-  "FileSize": 3492,
-  "DomainCount": 54,
+  "SourceCommit": "166b28a7520a34d9e3a3197de2df80ea4c2649a1",
+  "FileSize": 3508,
+  "DomainCount": 55,
   "Files": [
     {
       "FileName": "drugs.txt",
@@ -12,7 +12,7 @@
       "ExpectedEntryCount": 0,
       "Checksum": "EB1F7A70C3FBF6A44003039A1C3B56E5846B4A942639C8BDAC70D8DA9A0A8BE8",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/drugs.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/drugs.txt"
     },
     {
       "FileName": "gambling.txt",
@@ -20,7 +20,7 @@
       "ExpectedEntryCount": 0,
       "Checksum": "4973174111C7C7E0EF8895393C14DEC970836764E6C0F6F0AA735B65E387D61A",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/gambling.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/gambling.txt"
     },
     {
       "FileName": "hate-extremism.txt",
@@ -28,7 +28,7 @@
       "ExpectedEntryCount": 0,
       "Checksum": "DF8B3412A86A7A83CAC76B3B9D9085FE90039EBC8711D3DC950B8A88A141C4BA",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/hate-extremism.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/hate-extremism.txt"
     },
     {
       "FileName": "malware.txt",
@@ -36,7 +36,7 @@
       "ExpectedEntryCount": 0,
       "Checksum": "4421FA7E9998652EE09CC0EBB354AC2A59AFECD6D854BDC2EE225E6930CE19E8",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/malware.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/malware.txt"
     },
     {
       "FileName": "phishing.txt",
@@ -44,15 +44,15 @@
       "ExpectedEntryCount": 0,
       "Checksum": "501BDC1D19455D1F06D8D58A98D6B983B3CBDC37906852DD3D2BF14BC7846FF3",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/phishing.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/phishing.txt"
     },
     {
       "FileName": "pornography.txt",
-      "FileSize": 825,
-      "ExpectedEntryCount": 34,
-      "Checksum": "E397191944E002FC27C5DEF2864E871ACE156A65D08E5B8108E58C5A36BD8599",
+      "FileSize": 841,
+      "ExpectedEntryCount": 35,
+      "Checksum": "7818137FEBDDB0C449E685A3CC1665D9CB608509B3B13F4228888753F63772CA",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/pornography.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/pornography.txt"
     },
     {
       "FileName": "tracking.txt",
@@ -60,7 +60,7 @@
       "ExpectedEntryCount": 20,
       "Checksum": "140A373DDBEF8B2BDF1A4BA9A765B133230101F96ED69DC2DAED99C28BBA8C5D",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/tracking.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/tracking.txt"
     },
     {
       "FileName": "violence.txt",
@@ -68,7 +68,7 @@
       "ExpectedEntryCount": 0,
       "Checksum": "29E1FD8A06E5954997E69F8AE1F16A46F2FCDB8AB4D64208188FF82B54F2C13F",
       "IsRequired": true,
-      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/f956b5d3cc4e3f9ea43cd70121bd86956864fcdc/developer-lists/violence.txt"
+      "DownloadUrl": "https://raw.githubusercontent.com/KProtectFamily/KProtect-Updates/166b28a7520a34d9e3a3197de2df80ea4c2649a1/developer-lists/violence.txt"
     }
   ]
 }
